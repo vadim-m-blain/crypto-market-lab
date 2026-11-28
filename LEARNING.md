@@ -32,6 +32,27 @@ project (an indicator, a dashboard view, a note here).
       past results don't guarantee future ones (overfitting)
 - [ ] Fees and slippage: why a strategy that looks good on paper can lose money
 
+## Small and new coins: what to watch for
+
+The screener page shows newer and less-traded coins. They're interesting to
+study because they move a lot, but that's exactly why they're dangerous:
+
+- **Liquidity**: with little volume, there may be nobody to sell to at a fair
+  price. The price on screen isn't always a price you can actually get.
+- **Pump and dump**: a group buys a small coin, hypes it, then sells to the
+  people who arrive late. Signs: a huge jump in days, volume spiking then fading.
+- **New listing drift**: many coins start high on listing day and slide for
+  months as early investors and team members unlock and sell their tokens.
+- **Thin history**: a coin listed 40 days ago can't have a meaningful 50-day
+  moving average. Indicators need data.
+- **Survivorship**: the coins that disappeared aren't in any list, so the ones
+  that remain look better than the category really was.
+
+Questions to explore with the screener:
+- [ ] Do newly listed coins on average go up or down in their first 90 days?
+- [ ] Is a big 24h move on a low-volume coin more or less likely to reverse?
+- [ ] How does a small coin's volatility compare to BTC's?
+
 ## Notes
 
 _Write what I learn here, with the date. Example:_

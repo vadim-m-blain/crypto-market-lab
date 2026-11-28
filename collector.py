@@ -55,23 +55,31 @@ def csv_path(symbol: str, interval: str) -> Path:
     return DATA_DIR / f"{symbol}_{interval}.csv"
 
 
-def fetch_klines(symbol: str, interval: str, start_ms: int) -> list:
-    """Ask Binance for up to 1000 candles starting at start_ms (milliseconds)."""
-    params = {
-        "symbol": symbol,
-        "interval": interval,
-        "startTime": start_ms,
-        "limit": MAX_LIMIT,
-    }
+def api_get(endpoint: str, params: dict | None = None):
+    """
+    Call one Binance public endpoint (e.g. "/api/v3/klines") and return the
+    JSON answer. Tries each host in BASE_URLS until one works.
+    """
     last_error = None
     for base in BASE_URLS:
         try:
-            response = requests.get(f"{base}/api/v3/klines", params=params, timeout=15)
+            response = requests.get(f"{base}{endpoint}", params=params, timeout=15)
             response.raise_for_status()
             return response.json()
         except requests.RequestException as error:
             last_error = error
-    raise RuntimeError(f"Could not download {symbol} from Binance: {last_error}")
+    raise RuntimeError(f"Could not reach Binance ({endpoint}): {last_error}")
+
+
+def fetch_klines(symbol: str, interval: str, start_ms: int, limit: int = MAX_LIMIT) -> list:
+    """Ask Binance for up to `limit` candles starting at start_ms (milliseconds)."""
+    params = {
+        "symbol": symbol,
+        "interval": interval,
+        "startTime": start_ms,
+        "limit": limit,
+    }
+    return api_get("/api/v3/klines", params)
 
 
 def to_dataframe(raw: list) -> pd.DataFrame:

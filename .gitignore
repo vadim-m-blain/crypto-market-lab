@@ -4,8 +4,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Downloaded market data (re-create it any time with: python collector.py)
+# Downloaded market data and caches (re-create any time with: python collector.py)
 data/*.csv
 
 # macOS
 .DS_Store
+data/*.json

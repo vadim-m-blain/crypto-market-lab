@@ -17,6 +17,7 @@ trading concepts.
 |-------|--------|-----------|
 | 1. Data collector | done | `collector.py` downloads daily (or hourly, etc.) candles from Binance's free public API into `data/*.csv`. No account or API key needed. |
 | 2. Dashboard | done | `dashboard.py` shows a candlestick chart with volume, SMA, EMA, RSI, volatility and Bollinger Bands. |
+| 2b. Screener | done | A second dashboard page (and `screener.py`) that lists the newest or least-traded coins on Binance and flags typical small-coin risks. |
 | 3. Backtester | later | Test my own rules ("buy when RSI < 30...") on past data. |
 | 4. Experiments | later | Whatever I want to try next. |
 
@@ -61,6 +62,24 @@ streamlit run dashboard.py       # open the dashboard in your browser
 
 Press `Ctrl + C` in Terminal to stop the dashboard.
 
+### Screener: newer and less-followed coins
+
+In the dashboard, click **Screener** in the left sidebar. Choose **Newest
+listings** or **Least traded**, then click **Run screener**. The first run takes
+about a minute because it looks up when every coin was listed (saved in
+`data/listing_dates.json` so later runs are quick). Each coin gets plain-English
+risk flags: very new, thin trading, few traders, extreme swings, pumped, crashed.
+Click **Save ... for the main dashboard** to study a coin with all the indicators.
+
+You can also run it in Terminal:
+```bash
+python screener.py               # newest listings
+python screener.py --mode quiet  # least-traded coins
+```
+
+Note: Binance only lists coins that passed its review, so the tiniest and newest
+tokens (on decentralised exchanges) won't appear. Those are even riskier.
+
 More collector options:
 ```bash
 python collector.py --symbols BTCUSDT ADAUSDT DOGEUSDT   # other coins
@@ -80,6 +99,8 @@ pytest
 crypto-market-lab/
 ├── collector.py          # stage 1: downloads candles to data/
 ├── dashboard.py          # stage 2: the Streamlit dashboard
+├── screener.py           # finds newer / less-traded coins and flags risks
+├── pages/1_Screener.py   # the screener page in the dashboard
 ├── indicators/           # one small file per indicator
 │   ├── __init__.py       #   the registry that makes adding indicators easy
 │   ├── moving_averages.py
