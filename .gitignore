@@ -1,0 +1,11 @@
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Downloaded market data (re-create it any time with: python collector.py)
+data/*.csv
+
+# macOS
+.DS_Store
